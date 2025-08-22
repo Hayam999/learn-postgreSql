@@ -1,0 +1,9 @@
+exports.rootGet = (res, req) => {
+  console.log("HI");
+};
+
+exports.newGet = (req, res) => {
+  res.render("index", {
+    title: "Add User",
+  });
+};
