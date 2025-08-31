@@ -1,5 +1,17 @@
-exports.rootGet = (res, req) => {
-  console.log("HI");
+import { renderFile } from "ejs";
+
+const { body, validationResult } = require("express-validator");
+const validateUserName = [
+  body("userName")
+    .trim()
+    .isAlpha()
+    .withMessage("Only alpha characters are allowed"),
+];
+
+exports.rootGet = (req, res) => {
+  res.render("index", {
+    title: "Add User",
+  });
 };
 
 exports.newGet = (req, res) => {
@@ -7,3 +19,18 @@ exports.newGet = (req, res) => {
     title: "Add User",
   });
 };
+
+exports.addUserPost = [
+  validateUserName,
+  (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("index", {
+        title: "Error intering user name",
+        errors: errors.array(),
+      });
+      console.log("user Name intered");
+      res.redirect("/");
+    }
+  },
+];

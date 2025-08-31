@@ -4,6 +4,7 @@ const PORT = process.env.PORT || 3000;
 const mainRouter = require("./routes/mainRouter");
 
 app.set("view engine", "ejs");
+app.use(express.urlencoded({ extended: true }));
 app.use("/", mainRouter);
 
 app.listen(PORT, (err) => {
